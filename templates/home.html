@@ -1,82 +1,147 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="de">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>My Library</title>
-  </head>
-  <body>
+    <title>Meine Bibliothek</title>
 
-    <h1>My Library</h1>
+    <style>
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-weight: bold;
+        }
 
-    <a href="/add_author">Add Author</a>
-    <br>
-    <a href="/add_book">Add Book</a>
+        .navigation {
+            margin: 20px 0;
+        }
 
-    <h2>Books</h2>
+        .navigation a {
+            display: inline-block;
+            margin-right: 15px;
+            padding: 8px 12px;
+            background-color: #eeeeee;
+            color: #333333;
+            text-decoration: none;
+            border-radius: 5px;
+        }
 
-<form action="/" method="GET">
+        .navigation a:hover {
+            background-color: #dddddd;
+        }
+    </style>
+</head>
 
-    <label for="search">Search books:</label>
-    <input
-        type="text"
-        id="search"
-        name="search"
-        placeholder="Enter a keyword..."
-        value="{{ search_query }}"
-    >
+<body>
 
-    <label for="sort">Sort by:</label>
-    <select name="sort" id="sort">
-        <option value="title"
-            {% if sort_by == "title" %}selected{% endif %}>
-            Title
-        </option>
+    <h1>Meine Bibliothek</h1>
 
-        <option value="author"
-            {% if sort_by == "author" %}selected{% endif %}>
-            Author
-        </option>
-    </select>
+    <!-- Navigation zum Hinzufügen -->
+    <div class="navigation">
+        <a href="{{ url_for('add_author') }}">Autor hinzufügen</a>
+        <a href="{{ url_for('add_book') }}">Buch hinzufügen</a>
+    </div>
 
-    <button type="submit">Search</button>
+    <!-- Erfolgsmeldungen anzeigen -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            {% if category == "success" %}
+                <div class="success-message">
+                    ✓ {{ message }}
+                </div>
+            {% else %}
+                <p>{{ message }}</p>
+            {% endif %}
+        {% endfor %}
+    {% endwith %}
 
-</form>
+    <hr>
 
+    <!-- Suche und Sortierung -->
+    <form action="/" method="GET">
 
-{% if books %}
+        <label for="search">Bücher suchen:</label>
+        <input
+            type="text"
+            id="search"
+            name="search"
+            placeholder="Suchbegriff eingeben..."
+            value="{{ search_query }}"
+        >
 
-    {% for book in books %}
+        <label for="sort">Sortieren nach:</label>
+        <select name="sort" id="sort">
+            <option value="title" {% if sort_by == "title" %}selected{% endif %}>
+                Titel
+            </option>
+            <option value="author" {% if sort_by == "author" %}selected{% endif %}>
+                Autor
+            </option>
+        </select>
 
-        <div>
-            <h3>{{ book.title }}</h3>
+        <button type="submit">Suchen</button>
 
-            <p>Author: {{ book.author.name }}</p>
-            <p>ISBN: {{ book.isbn }}</p>
-            <p>Publication Year: {{ book.publication_year }}</p>
+    </form>
 
-            <img
-                src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
-                alt="Cover of {{ book.title }}"
-                width="120"
-            >
-        </div>
+    <hr>
 
-        <hr>
+    <!-- Bücher anzeigen -->
+    {% if books %}
 
-    {% endfor %}
+        {% for book in books %}
 
-{% elif search_query %}
+            <div>
+                <h3>{{ book.title }}</h3>
 
-    <p>No books found matching "{{ search_query }}".</p>
+                <p>
+                    <strong>Autor:</strong> {{ book.author.name }}
+                </p>
 
-{% else %}
+                <p>
+                    <strong>ISBN:</strong> {{ book.isbn }}
+                </p>
 
-    <p>Your library is empty.</p>
+                <p>
+                    <strong>Erscheinungsjahr:</strong> {{ book.publication_year }}
+                </p>
 
-{% endif %}
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+                    alt="Cover von {{ book.title }}"
+                    width="120"
+                >
 
-  </body>
+                <!-- Buch löschen -->
+                <form
+                    action="{{ url_for('delete_book', book_id=book.id) }}"
+                    method="POST"
+                >
+                    <button
+                        type="submit"
+                        onclick="return confirm('Möchtest du dieses Buch wirklich löschen?');"
+                    >
+                        Buch löschen
+                    </button>
+                </form>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% elif search_query %}
+
+        <p>Keine Bücher für „{{ search_query }}“ gefunden.</p>
+
+    {% else %}
+
+        <p>Deine Bibliothek ist noch leer.</p>
+
+    {% endif %}
+
+</body>
 </html>

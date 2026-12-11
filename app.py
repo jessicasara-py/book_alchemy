@@ -1,11 +1,12 @@
 import os
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for, flash
 from data_models import db, Author, Book
 
 
 app = Flask(__name__)
 
+app.secret_key = "mein-geheimer-bibliotheksschluessel"
 
 # Database configuration
 basedir = os.path.abspath(os.path.dirname(__file__))
@@ -101,6 +102,26 @@ def add_book():
         )
 
     return render_template("add_book.html", authors=authors)
+
+
+# Delete book route
+@app.route("/book/<int:book_id>/delete", methods=["POST"])
+def delete_book(book_id):
+    book = Book.query.get_or_404(book_id)
+
+    author = book.author
+
+    db.session.delete(book)
+    db.session.commit()
+
+    # Autor löschen, falls er keine Bücher mehr hat
+    if not author.books:
+        db.session.delete(author)
+        db.session.commit()
+
+    flash("Book successfully deleted!", "success")
+
+    return redirect(url_for("home"))
 
 
 if __name__ == "__main__":
