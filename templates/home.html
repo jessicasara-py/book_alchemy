@@ -3,50 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meine Bibliothek</title>
 
-    <style>
-        .success-message {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            padding: 12px 16px;
-            margin: 15px 0;
-            border-radius: 6px;
-            font-weight: bold;
-        }
+    <title>Meine Digital Library</title>
 
-        .navigation {
-            margin: 20px 0;
-        }
-
-        .navigation a {
-            display: inline-block;
-            margin-right: 15px;
-            padding: 8px 12px;
-            background-color: #eeeeee;
-            color: #333333;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-        .navigation a:hover {
-            background-color: #dddddd;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <h1>Meine Bibliothek</h1>
+<div class="container">
 
-    <!-- Navigation zum Hinzufügen -->
-    <div class="navigation">
-        <a href="{{ url_for('add_author') }}">Autor hinzufügen</a>
-        <a href="{{ url_for('add_book') }}">Buch hinzufügen</a>
-    </div>
+    <!-- Kopfbereich -->
+    <header>
+        <h1>📚 Meine Digital Library</h1>
+        <p>Deine persönliche Sammlung. Alle Bücher an einem Ort.</p>
+    </header>
 
-    <!-- Erfolgsmeldungen anzeigen -->
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="{{ url_for('add_book') }}" class="button">
+            + Buch hinzufügen
+        </a>
+
+        <a href="{{ url_for('add_author') }}" class="button">
+            + Autor hinzufügen
+        </a>
+    </nav>
+
+    <!-- Erfolgsmeldungen -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
             {% if category == "success" %}
@@ -54,94 +38,111 @@
                     ✓ {{ message }}
                 </div>
             {% else %}
-                <p>{{ message }}</p>
+                <div>{{ message }}</div>
             {% endif %}
         {% endfor %}
     {% endwith %}
 
-    <hr>
-
     <!-- Suche und Sortierung -->
-    <form action="/" method="GET">
+    <section class="search-section">
 
-        <label for="search">Bücher suchen:</label>
-        <input
-            type="text"
-            id="search"
-            name="search"
-            placeholder="Suchbegriff eingeben..."
-            value="{{ search_query }}"
-        >
+        <h2>Deine Bücher finden</h2>
 
-        <label for="sort">Sortieren nach:</label>
-        <select name="sort" id="sort">
-            <option value="title" {% if sort_by == "title" %}selected{% endif %}>
-                Titel
-            </option>
-            <option value="author" {% if sort_by == "author" %}selected{% endif %}>
-                Autor
-            </option>
-        </select>
+        <form action="/" method="GET">
 
-        <button type="submit">Suchen</button>
+            <input
+                type="text"
+                id="search"
+                name="search"
+                placeholder="Nach einem Buchtitel suchen..."
+                value="{{ search_query }}"
+            >
 
-    </form>
+            <select name="sort" id="sort">
+                <option value="title" {% if sort_by == "title" %}selected{% endif %}>
+                    Nach Titel sortieren
+                </option>
 
-    <hr>
+                <option value="author" {% if sort_by == "author" %}selected{% endif %}>
+                    Nach Autor sortieren
+                </option>
+            </select>
 
-    <!-- Bücher anzeigen -->
-    {% if books %}
+            <button type="submit">Suchen</button>
 
-        {% for book in books %}
+        </form>
 
-            <div>
-                <h3>{{ book.title }}</h3>
+    </section>
 
-                <p>
-                    <strong>Autor:</strong> {{ book.author.name }}
-                </p>
+    <!-- Bücherübersicht -->
+    <section>
 
-                <p>
-                    <strong>ISBN:</strong> {{ book.isbn }}
-                </p>
+        <h2>Meine Bücher</h2>
 
-                <p>
-                    <strong>Erscheinungsjahr:</strong> {{ book.publication_year }}
-                </p>
+        {% if books %}
 
-                <img
-                    src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
-                    alt="Cover von {{ book.title }}"
-                    width="120"
-                >
+            <div class="book-grid">
 
-                <!-- Buch löschen -->
-                <form
-                    action="{{ url_for('delete_book', book_id=book.id) }}"
-                    method="POST"
-                >
-                    <button
-                        type="submit"
-                        onclick="return confirm('Möchtest du dieses Buch wirklich löschen?');"
-                    >
-                        Buch löschen
-                    </button>
-                </form>
+                {% for book in books %}
+
+                    <div class="book-card">
+
+                        <h3>{{ book.title }}</h3>
+
+                        <img
+                            class="book-cover"
+                            src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+                            alt="Cover von {{ book.title }}"
+                        >
+
+                        <p>
+                            <strong>Autor:</strong><br>
+                            {{ book.author.name }}
+                        </p>
+
+                        <p>
+                            <strong>Erscheinungsjahr:</strong>
+                            {{ book.publication_year }}
+                        </p>
+
+                        <p>
+                            <strong>ISBN:</strong><br>
+                            {{ book.isbn }}
+                        </p>
+
+                        <!-- Buch löschen -->
+                        <form
+                            action="{{ url_for('delete_book', book_id=book.id) }}"
+                            method="POST"
+                        >
+                            <button
+                                type="submit"
+                                class="delete-button"
+                                onclick="return confirm('Möchtest du dieses Buch wirklich löschen?');"
+                            >
+                                Buch löschen
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
             </div>
 
-            <hr>
+        {% elif search_query %}
 
-        {% endfor %}
+            <p>Leider wurden keine Bücher für „{{ search_query }}“ gefunden.</p>
 
-    {% elif search_query %}
+        {% else %}
 
-        <p>Keine Bücher für „{{ search_query }}“ gefunden.</p>
+            <p>Deine Bibliothek ist noch leer. Füge dein erstes Buch hinzu!</p>
 
-    {% else %}
+        {% endif %}
 
-        <p>Deine Bibliothek ist noch leer.</p>
+    </section>
 
-    {% endif %}
+</div>
 
 </body>
 </html>

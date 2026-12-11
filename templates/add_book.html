@@ -1,54 +1,98 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="de">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  </head>
-  <body>
 
-    <h1>Add Book</h1>
+    <title>Buch hinzufügen | Digital Library</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📖 Neues Buch hinzufügen</h1>
+    <p>Erweitere deine persönliche Bibliothek um ein neues Buch.</p>
+
+    <!-- Erfolgsmeldung -->
     {% if success %}
-      <p style="color: green;">{{ success }}</p>
+        <div class="success-message">
+            ✓ {{ success }}
+        </div>
     {% endif %}
 
-    <form action="/add_book" method="POST">
+    {% if error %}
+      <div class="error-message">
+         ⚠ {{ error }}
+      </div>
+    {% endif %}
 
-      <label for="isbn">ISBN:</label>
-      <input type="text" id="isbn" name="isbn" required>
-      <br><br>
+    <!-- Buchformular -->
+    <div class="form-card">
 
-      <label for="title">Title:</label>
-      <input type="text" id="title" name="title" required>
-      <br><br>
+        <form action="{{ url_for('add_book') }}" method="POST">
 
-      <label for="publication_year">Publication Year:</label>
-      <input type="number" id="publication_year"
-             name="publication_year" required>
-      <br><br>
+            <div class="form-group">
+                <label for="isbn">ISBN:</label>
+                <input
+                    type="text"
+                    id="isbn"
+                    name="isbn"
+                    placeholder="z. B. 9780747532699"
+                    required
+                >
+            </div>
 
-      <label for="author_id">Author:</label>
-      <select id="author_id" name="author_id" required>
+            <div class="form-group">
+                <label for="title">Buchtitel:</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Titel des Buches"
+                    required
+                >
+            </div>
 
-        <option value="">Select an author</option>
+            <div class="form-group">
+                <label for="publication_year">Erscheinungsjahr:</label>
+                <input
+                    type="number"
+                    id="publication_year"
+                    name="publication_year"
+                    placeholder="z. B. 1997"
+                    required
+                >
+            </div>
 
-        {% for author in authors %}
-          <option value="{{ author.id }}">
-            {{ author.name }}
-          </option>
-        {% endfor %}
+            <div class="form-group">
+                <label for="author_id">Autor:</label>
 
-      </select>
-      <br><br>
+                <select id="author_id" name="author_id" required>
+                    <option value="">Bitte Autor auswählen</option>
 
-      <input type="submit" value="Add Book">
+                    {% for author in authors %}
+                        <option value="{{ author.id }}">
+                            {{ author.name }}
+                        </option>
+                    {% endfor %}
 
-    </form>
+                </select>
+            </div>
 
-    <br>
-    <a href="/">Back to Home</a>
+            <button type="submit">Buch hinzufügen</button>
 
-  </body>
+        </form>
+
+    </div>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        ← Zurück zur Bibliothek
+    </a>
+
+</div>
+
+</body>
 </html>

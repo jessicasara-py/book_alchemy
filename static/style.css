@@ -1,0 +1,255 @@
+
+/* ========================================
+   ALLGEMEINE EINSTELLUNGEN
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f3ed;
+    color: #28352d;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   HAUPTBEREICH
+======================================== */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+
+/* ========================================
+   ÜBERSCHRIFTEN
+======================================== */
+
+h1 {
+    color: #244b38;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #315b45;
+}
+
+h3 {
+    color: #244b38;
+    margin-top: 0;
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+
+/* ========================================
+   BUTTONS UND LINKS
+======================================== */
+
+.button,
+button {
+    display: inline-block;
+    background-color: #315b45;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover,
+button:hover {
+    background-color: #244331;
+}
+
+
+/* ========================================
+   SUCH- UND SORTIERBEREICH
+======================================== */
+
+.search-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    margin: 5px;
+}
+
+
+/* ========================================
+   BÜCHERÜBERSICHT
+======================================== */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.book-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.book-cover {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 190px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+
+/* ========================================
+   LÖSCHEN-BUTTON
+======================================== */
+
+.delete-button {
+    background-color: #a94442;
+    margin-top: 10px;
+}
+
+.delete-button:hover {
+    background-color: #873532;
+}
+
+
+/* ========================================
+   ERFOLGSMELDUNGEN
+======================================== */
+
+.success-message {
+    background-color: #dcefe1;
+    color: #245c38;
+    border: 1px solid #b9ddc3;
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   FEHLERMELDUNGEN
+======================================== */
+
+.error-message {
+    display: block;
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   FORMULARE
+======================================== */
+
+.form-card {
+    background-color: white;
+    max-width: 600px;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    margin: 0;
+}
+
+
+/* ========================================
+   ZURÜCK-LINK
+======================================== */
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #315b45;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   KLEINE BILDSCHIRME
+======================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation .button {
+        text-align: center;
+    }
+}

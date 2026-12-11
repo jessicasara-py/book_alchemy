@@ -1,39 +1,73 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="de">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  </head>
-  <body>
 
-    <h1>Add Author</h1>
+    <title>Autor hinzufügen | Digital Library</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✍️ Neuen Autor hinzufügen</h1>
+    <p>Ergänze deine Bibliothek um einen neuen Autor.</p>
+
+    <!-- Erfolgsmeldung -->
     {% if success %}
-      <p style="color: green;">{{ success }}</p>
+        <div class="success-message">
+            ✓ {{ success }}
+        </div>
     {% endif %}
 
-    <form action="/add_author" method="POST">
+    <!-- Autorenformular -->
+    <div class="form-card">
 
-      <label for="name">Author Name:</label>
-      <input type="text" id="name" name="name" required>
-      <br><br>
+        <form action="{{ url_for('add_author') }}" method="POST">
 
-      <label for="birth_date">Birthdate:</label>
-      <input type="date" id="birth_date" name="birth_date">
-      <br><br>
+            <div class="form-group">
+                <label for="name">Name des Autors:</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Vor- und Nachname"
+                    required
+                >
+            </div>
 
-      <label for="date_of_death">Date of Death:</label>
-      <input type="date" id="date_of_death" name="date_of_death">
-      <br><br>
+            <div class="form-group">
+                <label for="birth_date">Geburtsdatum:</label>
+                <input
+                    type="date"
+                    id="birth_date"
+                    name="birth_date"
+                >
+            </div>
 
-      <input type="submit" value="Add Author">
+            <div class="form-group">
+                <label for="date_of_death">Sterbedatum:</label>
+                <input
+                    type="date"
+                    id="date_of_death"
+                    name="date_of_death"
+                >
+            </div>
 
-    </form>
+            <button type="submit">Autor hinzufügen</button>
 
-    <br>
-    <a href="/">Back to Home</a>
+        </form>
 
-  </body>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        ← Zurück zur Bibliothek
+    </a>
+
+</div>
+
+</body>
 </html>

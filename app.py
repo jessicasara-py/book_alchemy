@@ -85,8 +85,20 @@ def add_book():
     authors = Author.query.order_by(Author.name).all()
 
     if request.method == "POST":
+        isbn = request.form["isbn"]
+
+        # Prüfen, ob die ISBN bereits existiert
+        existing_book = Book.query.filter_by(isbn=isbn).first()
+
+        if existing_book:
+            return render_template(
+                "add_book.html",
+                authors=authors,
+                error="Diese ISBN ist bereits in deiner Bibliothek vorhanden!"
+            )
+
         book = Book(
-            isbn=request.form["isbn"],
+            isbn=isbn,
             title=request.form["title"],
             publication_year=int(request.form["publication_year"]),
             author_id=int(request.form["author_id"])
