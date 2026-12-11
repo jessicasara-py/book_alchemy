@@ -1,0 +1,25 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtuelle Umgebung
+venv/
+.venv/
+
+# SQLite-Datenbank
+*.sqlite
+*.sqlite3
+*.db
+
+# Umgebungsvariablen
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
