@@ -26,13 +26,29 @@ with app.app_context():
 @app.route("/")
 def home():
     sort_by = request.args.get("sort", "title")
+    search_query = request.args.get("search", "").strip()
 
+    # Start with all books
+    query = Book.query
+
+    # Filter books by search term
+    if search_query:
+        query = query.filter(Book.title.ilike(f"%{search_query}%"))
+
+    # Sort results
     if sort_by == "author":
-        books = Book.query.join(Author).order_by(Author.name.asc()).all()
+        query = query.join(Author).order_by(Author.name.asc())
     else:
-        books = Book.query.order_by(Book.title.asc()).all()
+        query = query.order_by(Book.title.asc())
 
-    return render_template("home.html", books=books, sort_by=sort_by)
+    books = query.all()
+
+    return render_template(
+        "home.html",
+        books=books,
+        sort_by=sort_by,
+        search_query=search_query
+    )
 
 
 # Add author route

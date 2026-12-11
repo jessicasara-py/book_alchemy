@@ -18,43 +18,65 @@
     <h2>Books</h2>
 
 <form action="/" method="GET">
-    <label for="sort">Sort by:</label>
 
+    <label for="search">Search books:</label>
+    <input
+        type="text"
+        id="search"
+        name="search"
+        placeholder="Enter a keyword..."
+        value="{{ search_query }}"
+    >
+
+    <label for="sort">Sort by:</label>
     <select name="sort" id="sort">
         <option value="title"
-            {% if sort_by =="title" %}selected{% endif %}>
+            {% if sort_by == "title" %}selected{% endif %}>
             Title
         </option>
 
         <option value="author"
-            {% if sort_by =="author" %}selected{% endif %}>
+            {% if sort_by == "author" %}selected{% endif %}>
             Author
         </option>
     </select>
 
-    <input type="submit" value="Sort">
+    <button type="submit">Search</button>
+
 </form>
+
+
+{% if books %}
 
     {% for book in books %}
 
-      <div>
-        <h3>{{ book.title }}</h3>
+        <div>
+            <h3>{{ book.title }}</h3>
 
-        <p>Author: {{ book.author.name }}</p>
-        <p>ISBN: {{ book.isbn }}</p>
-        <p>Publication Year: {{ book.publication_year }}</p>
+            <p>Author: {{ book.author.name }}</p>
+            <p>ISBN: {{ book.isbn }}</p>
+            <p>Publication Year: {{ book.publication_year }}</p>
 
-        <img
-          src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
-          alt="Cover of {{ book.title }}"
-          width="120"
-        >
+            <img
+                src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+                alt="Cover of {{ book.title }}"
+                width="120"
+            >
+        </div>
 
-      </div>
-
-      <hr>
+        <hr>
 
     {% endfor %}
+
+{% elif search_query %}
+
+    <p>No books found matching "{{ search_query }}".</p>
+
+{% else %}
+
+    <p>Your library is empty.</p>
+
+{% endif %}
 
   </body>
 </html>
