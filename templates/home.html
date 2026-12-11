@@ -17,16 +17,23 @@
 
     <h2>Books</h2>
 
-    <form action="/" method="GET">
-      <label for="sort">Sort by:</label>
+<form action="/" method="GET">
+    <label for="sort">Sort by:</label>
 
-      <select name="sort" id="sort">
-        <option value="title">Title</option>
-        <option value="author">Author</option>
-      </select>
+    <select name="sort" id="sort">
+        <option value="title"
+            {% if sort_by =="title" %}selected{% endif %}>
+            Title
+        </option>
 
-      <input type="submit" value="Sort">
-    </form>
+        <option value="author"
+            {% if sort_by =="author" %}selected{% endif %}>
+            Author
+        </option>
+    </select>
+
+    <input type="submit" value="Sort">
+</form>
 
     {% for book in books %}
 

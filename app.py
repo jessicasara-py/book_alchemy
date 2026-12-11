@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request
 from data_models import db, Author, Book
 
 
@@ -25,8 +25,14 @@ with app.app_context():
 # Home route
 @app.route("/")
 def home():
-    books = Book.query.all()
-    return render_template("home.html", books=books)
+    sort_by = request.args.get("sort", "title")
+
+    if sort_by == "author":
+        books = Book.query.join(Author).order_by(Author.name.asc()).all()
+    else:
+        books = Book.query.order_by(Book.title.asc()).all()
+
+    return render_template("home.html", books=books, sort_by=sort_by)
 
 
 # Add author route
